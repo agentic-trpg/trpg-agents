@@ -1,4 +1,4 @@
-"""Test a model connection with `trpg-agents test-connection --config llm.toml`."""
+"""Probe Agent Host model access with `trpg-agents test-connection --config llm.toml`."""
 
 import argparse
 import sys
@@ -9,7 +9,10 @@ from .host import ChatRequestError, complete
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Probe the configured model and return zero only after receiving reply text."""
+    """Send a short prompt through the Agent Host and report model connectivity.
+
+    Return 0 after receiving reply text, or 1 for a configuration or request failure.
+    """
     parser = argparse.ArgumentParser(prog="trpg-agents")
     commands = parser.add_subparsers(dest="command", required=True)
     test = commands.add_parser("test-connection", help="Send a short test prompt to the model")

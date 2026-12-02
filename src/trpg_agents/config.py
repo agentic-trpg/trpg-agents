@@ -1,4 +1,4 @@
-"""Read hosted-provider or custom Chat Completions connection settings."""
+"""Read Agent Host connection settings for hosted providers and custom Chat Completions."""
 
 import os
 import tomllib
@@ -35,7 +35,7 @@ class ModelConfig:
     provider: str | None = None
 
     def __post_init__(self) -> None:
-        """Reject invalid endpoint settings before the Host attempts a request."""
+        """Reject invalid endpoint settings before the Agent Host attempts a request."""
         if (self.base_url is None) == (self.provider is None):
             raise ValueError("Set exactly one of provider or base_url")
         if self.provider is not None:

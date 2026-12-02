@@ -1,4 +1,4 @@
-"""Send chat requests through LiteLLM with per-connection credential boundaries."""
+"""Provide Agent Host model access through LiteLLM with per-connection credentials."""
 
 import os
 from collections.abc import Sequence
@@ -50,7 +50,11 @@ def _isolated_client(base_url: str, key: str | None, timeout: float, actual_stat
 def complete(
     config: ModelConfig, messages: Sequence[dict[str, str]], *, timeout: float = 60
 ) -> str:
-    """Send one non-streaming request and return nonempty text from the selected model."""
+    """Send one non-streaming chat request from the Agent Host and return nonempty reply text.
+
+    Use the configured provider or custom Chat Completions endpoint. Raise
+    ChatRequestError when the request fails or the endpoint supplies no reply text.
+    """
     key = config.read_api_key()
     os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 

@@ -1,5 +1,12 @@
 # Repository guidance
 
+## Project terminology
+
+Use the [project terminology index](../agentic-trpg/docs/TERMINOLOGY.md) in the
+paired documentation checkout. Use its English standard terms in source
+docstrings where they describe implemented behavior. Consult the definitions
+linked from the index for cross-repository responsibilities.
+
 ## Optional local code graph
 
 - For call chains, consumers, or cross-module impact, consider the local `trpg-agents` graph when available. Check the workspace, index location, and configured checkout against the revision under investigation, then confirm the project with `lct_graph.list_projects`.
